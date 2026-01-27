@@ -1,0 +1,17 @@
+{
+   "projects": [
+    {
+        "id":0,
+        "name": "Drivers In India",
+        "organisation": "Rightbrain Infotech",
+        "description": "Descriptions of the project",
+        "technologies": ["Angular", "Node.js", "Ionic"],
+        "link": "https://github.com/rahulsuthar/Drivers-In-India",
+        "thumbnail": "",
+        "isFeatured": true,
+        "fromDate": "2024-01-01",
+        "toDate": "2024-01-01",
+        "status": "Completed"
+    }
+   ]
+}

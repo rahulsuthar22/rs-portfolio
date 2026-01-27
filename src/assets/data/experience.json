@@ -1,0 +1,13 @@
+{
+    "workExperience": [
+        {
+            "id": 0,
+            "organisation": "Rightbrain Infotech",
+            "position": "Software Engineer",
+            "fromDate": "2024-01-01",
+            "toDate": "2024-01-01",
+            "description": "Descriptions of the work experience",
+            "mode": "Remote"
+        }
+    ]
+}

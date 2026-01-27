@@ -1,0 +1,99 @@
+<section
+    class="relative min-h-[calc(100vh-100px)] flex items-center justify-center overflow-hidden px-4 md:px-12 lg:px-20">
+
+    <!-- Background Blobs -->
+    <div
+        class="absolute top-0 -left-4 w-72 h-72 bg-primary/30 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob">
+    </div>
+    <div
+        class="absolute top-0 -right-4 w-72 h-72 bg-secondary/30 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000">
+    </div>
+    <div
+        class="absolute -bottom-8 left-20 w-72 h-72 bg-purple-300/30 dark:bg-purple-900/30 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000">
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full max-w-7xl relative z-10">
+
+        <!-- Left Column: Content -->
+        <div class="space-y-6">
+
+            <!-- Greeting & Name -->
+            <div class="animate-fade-right animate-once animate-duration-1000 animate-ease-out">
+                <p class="text-xl font-medium text-primary mb-2 flex items-center gap-2">
+                    <span class="w-8 h-[2px] bg-primary block"></span> Hello, I'm
+                </p>
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight">
+                    <span
+                        class="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent hover:animate-pulse cursor-default transition-all duration-300">
+                        Rahul Suthar
+                    </span>
+                </h1>
+
+                <div class="mt-4 flex items-center gap-3 text-2xl md:text-3xl font-semibold text-muted-foreground">
+                    <span class="text-foreground">Software Engineer</span>
+                    <span class="hidden md:block w-2 bg-primary h-2 rounded-full"></span>
+                    <span class="hidden md:block text-base font-normal text-muted-foreground/80">Full Stack
+                        Developer</span>
+                </div>
+            </div>
+
+            <!-- About Text -->
+            <div
+                class="animate-fade-right animate-once animate-duration-1000 animate-delay-200 animate-ease-out backdrop-blur-sm bg-background/30 p-4 rounded-xl border border-white/10 dark:border-black/10 shadow-sm">
+                <div class="flex items-center gap-2 mb-3 text-lg font-semibold text-primary">
+                    <lucide-icon [img]="ArrowBigRightDash" [size]="24"></lucide-icon>
+                    About Me
+                </div>
+                <p class="text-muted-foreground leading-relaxed text-lg">
+                    Passionate <span class="font-bold text-foreground">Software Engineer</span> with
+                    <span class="text-secondary font-bold">2.5+ years</span> of experience crafting scalable web and
+                    hybrid mobile applications. I specialize in the modern JavaScript ecosystem, delivering
+                    high-performance solutions with
+                    <span class="text-primary font-bold">Angular, React, and Node.js</span>.
+                    Let's build something amazing together.
+                </p>
+            </div>
+
+            <!-- Actions / Socials -->
+            <div class="pt-4 animate-fade-right animate-once animate-duration-1000 animate-delay-300 animate-ease-out">
+                <app-social-links></app-social-links>
+            </div>
+        </div>
+
+        <!-- Right Column: Image -->
+        <div
+            class="relative flex justify-center items-center animate-fade-left animate-once animate-duration-1000 animate-ease-out">
+
+            <!-- Decorative circle behind image -->
+            <div
+                class="absolute inset-0 bg-linear-to-tr from-primary/20 to-secondary/20 rounded-full blur-2xl transform scale-110 animate-pulse">
+            </div>
+
+            <!-- Image Container -->
+            <div class="relative w-64 h-64 md:w-74 md:h-74 animate-float">
+                <div
+                    class="absolute inset-0 rounded-full bg-linear-to-br from-primary/20 to-secondary/20 p-1 shadow-2xl">
+                    <div
+                        class="w-full h-full rounded-full overflow-hidden bg-white border-4 border-background relative">
+                        <!-- Image with hover zoom effect -->
+                        <img src="/images/rs.jpeg" alt="Rahul Suthar"
+                            class="w-full h-full object-contain  transform transition-transform duration-700 scale-175 hover:scale-180 hover:rotate-2 translate-y-8">
+                    </div>
+                </div>
+
+                <!-- Floating Tech Badge (optional decoration) -->
+                <div
+                    class="absolute -bottom-4 -right-4 bg-card text-card-foreground p-3 rounded-2xl shadow-xl border border-border animate-bounce animate-infinite animate-duration-3000">
+                    <span class="font-bold text-sm flex items-center gap-2">
+                        🚀 Open to work
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<app-experience></app-experience>
+<app-education></app-education>
+<app-skills></app-skills>

@@ -1,0 +1,50 @@
+<header class="sticky top-4 z-50 m-4">
+    <nav class="flex justify-center">
+        <ul
+            class="flex bg-sidebar-background p-1 rounded-full shadow-sm hover:shadow-md shadow-primary items-center gap-1 animate-flip-down hover:scale-110 transition-all duration-500 ">
+
+            @for (item of navList; track $index) {
+            <li class="group relative">
+                @if (item.url.startsWith('http')){
+                <a [href]="item.url" target="_blank"
+                    class="block p-2 rounded-full transition-all duration-300 hover:scale-140 hover:bg-foreground hover:text-background"
+                    [class.hover:mr-4]="$first" [class.hover:mx-4]="!$first">
+                    <i-lucide [img]="item.icon" [size]="18"></i-lucide>
+                </a>
+                } @else {
+                <a [routerLink]="item.url" routerLinkActive="bg-foreground text-background scale-140"
+                    class="block p-2 rounded-full transition-all duration-300 hover:scale-140 hover:bg-foreground hover:text-background"
+                    [class.hover:mr-4]="$first" [class.hover:mx-4]="!$first">
+                    <i-lucide [img]="item.icon" [size]="18"></i-lucide>
+                </a>
+                }
+
+                <!-- Tooltip -->
+                <span
+                    class="absolute -bottom-10 left-1/2 -translate-x-1/2 px-2 py-1 text-xs font-medium text-white bg-gray-900/90 dark:bg-white/90 dark:text-gray-900 rounded-md opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-1 transition-all duration-300 pointer-events-none shadow-lg backdrop-blur-sm z-50 whitespace-nowrap border border-white/10 dark:border-black/5">
+                    {{ item.name }}
+                </span>
+            </li>
+            }
+
+            <li class="group relative">
+                <button type="button"
+                    class="block cursor-pointer p-2 rounded-full transition-all duration-300 hover:scale-140 hover:bg-foreground hover:text-background hover:ml-4"
+                    (click)="toggleTheme()">
+                    @if (isDarkMode){
+                    <i-lucide [img]="Sun" [size]="18"></i-lucide>
+                    } @else{
+                    <i-lucide [img]="Moon" [size]="18"></i-lucide>
+                    }
+                </button>
+
+                <!-- Tooltip -->
+                <span
+                    class="absolute -bottom-10 left-1/2 -translate-x-1/2 px-2 py-1 text-xs font-medium text-white bg-gray-900/90 dark:bg-white/90 dark:text-gray-900 rounded-md opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-1 transition-all duration-300 pointer-events-none shadow-lg backdrop-blur-sm z-50 whitespace-nowrap border border-white/10 dark:border-black/5">
+                    @if (isDarkMode){ Switch to Light Mode } @else { Switch to Dark Mode }
+                </span>
+            </li>
+
+        </ul>
+    </nav>
+</header>

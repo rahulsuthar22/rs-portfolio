@@ -1,0 +1,17 @@
+<div class="flex gap-4 mt-8 animate-fadeInUp delay-200">
+    @for (item of socialList; track $index) {
+    <a [href]="item.url" target="_blank"
+        class="group relative flex items-center justify-center w-12 h-12 rounded-full border border-border bg-card text-foreground shadow-sm hover:shadow-lg hover:border-primary hover:bg-primary hover:text-primary-foreground hover:-translate-y-1 transition-all duration-300 ease-in-out">
+
+        <!-- Icon -->
+        <i-lucide [img]="item.icon" [size]="20"
+            class="transition-transform duration-300 group-hover:scale-110"></i-lucide>
+
+        <!-- Tooltip -->
+        <span
+            class="absolute -bottom-10 left-1/2 -translate-x-1/2 px-2 py-1 text-xs font-medium text-white bg-gray-900/90 dark:bg-white/90 dark:text-gray-900 rounded-md opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-1 transition-all duration-300 pointer-events-none shadow-lg backdrop-blur-sm z-50 whitespace-nowrap border border-white/10 dark:border-black/5">
+            {{ item.name }}
+        </span>
+    </a>
+    }
+</div>

@@ -1,3 +1,197 @@
-/* You can add global styles to this file, and also import other style files */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import "tailwindcss";
+@import "tailwindcss-animated";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+
+    /* Primary Theme Colors */
+    --color-background: #ffffff;
+    --color-foreground: #0f1419;
+    --color-primary-foreground: #ffffff;
+    --color-primary: oklch(70.5% 0.213 47.604);
+
+    /* Secondary & Accent Colors */
+    --color-secondary: #a14c00;
+    --color-secondary-foreground: #ffffff;
+    --color-accent: #E3ECF6;
+    --color-accent-foreground: #1e9df1;
+
+    /* UI Component Colors */
+    --color-card: #f7f8f8;
+    --color-card-foreground: #0f1419;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #0f1419;
+    --color-muted: #E5E5E6;
+    --color-muted-foreground: #0f1419;
+
+    /* Utility & Form Colors */
+    --color-border: #e1eaef;
+    --color-input: #f7f9fa;
+    --color-ring: #1da1f2;
+
+    /* Status & Feedback Colors */
+    --color-destructive: #f4212e;
+    --color-destructive-foreground: #ffffff;
+
+    /* Chart & Visualization Colors */
+    --color-chart-1: #1e9df1;
+    --color-chart-2: #00b87a;
+    --color-chart-3: #f7b928;
+    --color-chart-4: #17bf63;
+    --color-chart-5: #e0245e;
+
+    /* Sidebar & Navigation Colors */
+    --color-sidebar-background: #f7f8f8;
+    --color-sidebar-foreground: #0f1419;
+    --color-sidebar-primary: #1e9df1;
+    --color-sidebar-primary-foreground: #ffffff;
+
+    --color-sidebar-accent: #E3ECF6;
+    --color-sidebar-accent-foreground: #1e9df1;
+
+    --color-sidebar-border: #e1e8ed;
+    --color-sidebar-ring: #1da1f2;
+
+    /* Gradient */
+    --color-primary-gradient: bg-gradient-to-r from-orange-500 to-amber-700;
+
+    /* Animations */
+
+    --animate-fadeInUp: fadeInUp 0.8s ease-in-out;
+    --animate-blink: blink 0.6s ease-in-out;
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-blob: blob 7s infinite;
+
+}
+
+.dark {
+    /* Primary Theme Colors */
+    --color-background: #000000;
+    --color-foreground: #e7e9ea;
+    --color-primary-foreground: #ffffff;
+    /* --color-primary: #1c9cf0; */
+
+    /* Secondary & Accent Colors */
+    /* --color-secondary: #f0f3f4; */
+    --color-secondary-foreground: #0f1419;
+    --color-accent: #061622;
+    --color-accent-foreground: #1c9cf0;
+
+    /* UI Component Colors */
+    --color-card: #17181c;
+    --color-card-foreground: #d9d9d9;
+    --color-popover: #000000;
+    --color-popover-foreground: #e7e9ea;
+    --color-muted: #181818;
+    --color-muted-foreground: #72767a;
+
+    /* Utility & Form Colors */
+    --color-border: #242628;
+    --color-input: #22303c;
+    --color-ring: #1da1f2;
+
+    /* Status & Feedback Colors */
+    --color-destructive: #f4212e;
+    --color-destructive-foreground: #ffffff;
+
+    /* Chart & Visualization Colors */
+    --color-chart-1: #1e9df1;
+    --color-chart-2: #00b87a;
+    --color-chart-3: #f7b928;
+    --color-chart-4: #17bf63;
+    --color-chart-5: #e0245e;
+
+    /* Sidebar & Navigation Colors */
+    --color-sidebar-background: #17181c;
+    --color-sidebar-foreground: #d9d9d9;
+    --color-sidebar-primary: #1da1f2;
+    --color-sidebar-primary-foreground: #ffffff;
+
+    --color-sidebar-accent: #061622;
+    --color-sidebar-accent-foreground: #1c9cf0;
+
+    --color-sidebar-border: #38444d;
+    --color-sidebar-ring: #1da1f2;
+
+
+}
+
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+
+
+
+/* Animation */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}

@@ -1,0 +1,3 @@
+.icon-hover{
+    @apply hover:scale-120 transition-all duration-300 
+}

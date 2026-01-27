@@ -1,0 +1,59 @@
+<section class="py-24 relative overflow-hidden" id="skills">
+    <div class="container mx-auto px-4 relative z-10">
+
+        <!-- Header -->
+        <div class="text-center mb-16 animate-fade-down animate-once animate-duration-1000">
+            <span
+                class="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wider uppercase mb-4 border border-primary/20 inline-block">
+                My Arsenal
+            </span>
+            <h2
+                class="text-4xl md:text-5xl font-bold mt-4 bg-linear-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">
+                Tech <span class="text-primary italic">Stack</span>
+            </h2>
+            <p class="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg">
+                Tools and technologies I use to bring ideas to life.
+            </p>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            @for (category of skillCategories; track $index) {
+            <div class="group relative perspective-1000" [style.animation-delay]="$index * 100 + 'ms'">
+
+                <!-- Card -->
+                <div
+                    class="relative h-full bg-white dark:bg-[#0a0a0a] rounded-3xl p-6 border border-black/5 dark:border-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 hover:border-primary/20">
+
+                    <!-- Background Gradient -->
+                    <div
+                        class="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+
+                    <!-- Icon & Title -->
+                    <div class="flex items-center gap-4 mb-6 relative">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                            <i-lucide [img]="category.icon" class="w-6 h-6"></i-lucide>
+                        </div>
+                        <h3 class="text-xl font-bold text-foreground">{{ category.name }}</h3>
+                    </div>
+
+                    <!-- Skills List -->
+                    <div class="flex flex-wrap gap-2 relative">
+                        @for (skill of category.skills; track $index) {
+                        <span
+                            class="px-3 py-1.5 text-sm font-medium rounded-lg bg-secondary/5 border border-secondary/10 text-muted-foreground hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-colors duration-200 cursor-default select-none flex items-center gap-2">
+                            <img [src]="skill.icon" [alt]="skill.name" class="w-4 h-4 object-contain">
+                            {{ skill.name }}
+                        </span>
+                        }
+                    </div>
+
+                </div>
+            </div>
+            }
+        </div>
+
+    </div>
+</section>

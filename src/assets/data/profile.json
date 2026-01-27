@@ -1,0 +1,38 @@
+{
+    "name": "Rahul Suthar",
+    "currentRole": "Software Engineer",
+    "professionalSummary": "Software Engineer with 2.5 years of experience building scalable full-stack web applications and high-performance hybrid mobile apps using JavaScript and modern frameworks. Strong expertise in Angular, React, Next.js, Node.js, Express, and LoopBack, with hands-on experience designing RESTful APIs and working with PostgreSQL. Proven ability to develop cross-platform mobile applications using Ionic (Angular & React) with a focus on clean architecture, maintainability, and performance. Passionate about writing production-ready code, solving real-world problems, and building user-centric digital products.",
+    "experienceYears": 2.5,
+    "skills": ["Angular",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express",
+    "LoopBack",
+    "PostgreSQL",
+    "Ionic Angular",
+    "Ionic React"],
+    "techStack": {
+          "frontend": ["Angular", "React", "Next.js", "Tailwind"],
+    "backend": ["Node.js", "Express", "LoopBack"],
+    "database": ["PostgreSQL"],
+    "mobile": ["Ionic Angular", "Ionic React"]
+    },
+    "resumeUrl": "/assets/docs/Rahul_Suthar_Resume.pdf",
+    "socialLinks": {
+    "github": "https://github.com/rahulsuthar",
+    "linkedin": "https://linkedin.com/in/rahulsuthar",
+    "x": "https://twitter.com/rahulsuthar",
+    "portfolio": "https://rahulsuthar.dev"
+  },
+  "tools": {
+    "versionControl": ["Git", "GitHub", "GitLab", "Bitbucket"],
+    "projectManagement": ["Jira"]
+  },
+  "seo": {
+    "title": "Rahul Suthar | Full Stack Software Engineer",
+    "description": "Portfolio of Rahul Suthar, Full Stack Software Engineer specializing in Angular, React, Node.js and Ionic.",
+    "keywords": ["Angular Developer", "Full Stack Developer", "Ionic Developer"]
+  }
+
+}
