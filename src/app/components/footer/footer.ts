@@ -26,10 +26,10 @@ export class Footer {
   ];
 
   socialLinks = [
-    { name: 'GitHub', url: 'https://github.com/avesh', icon: Github },
-    { name: 'LinkedIn', url: 'https://linkedin.com/in/avesh', icon: Linkedin },
-    { name: 'Twitter', url: 'https://twitter.com/avesh', icon: Twitter }, // Assuming twitter/X handle
-    { name: 'Email', url: 'mailto:avesh@avesh.com', icon: Mail }
+    { name: 'GitHub', url: 'https://github.com/rahulsuthar22', icon: Github },
+    { name: 'LinkedIn', url: 'https://linkedin.com/in/rahul-suthar-a03a17239', icon: Linkedin },
+    { name: 'Twitter', url: 'https://x.com/rkcsuthar2', icon: Twitter }, // Assuming twitter/X handle
+    { name: 'Email', url: 'mailto:rkcsuthar2@gmail.com', icon: Mail }
   ];
 
   scrollToTop() {

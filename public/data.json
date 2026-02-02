@@ -1,0 +1,152 @@
+{
+  "projects": [
+    {
+      "title": "E-Commerce Platform",
+      "description": "A full-stack e-commerce solution with real-time inventory management, secure payments, and an intuitive admin dashboard. Built for scalability and performance.",
+      "techStack": ["Angular", "Node.js", "Express", "MongoDB", "Stripe"],
+      "githubUrl": "https://github.com/rahulsuthar22/ecommerce",
+      "liveUrl": "https://ecommerce-demo.com",
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=2832&auto=format&fit=crop"
+    },
+    {
+      "title": "Task Management App",
+      "description": "A collaborative task management tool featuring drag-and-drop boards, real-time updates via WebSockets, and team analytics.",
+      "techStack": ["React", "Firebase", "Tailwind CSS", "Redux"],
+      "githubUrl": "https://github.com/rahulsuthar22/task-manager",
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1540350394557-8d14678e7f91?q=80&w=2832&auto=format&fit=crop"
+    },
+    {
+      "title": "Weather Dashboard",
+      "description": "A beautiful weather application providing detailed forecasts, interactive maps, and location-based alerts using multiple third-party APIs.",
+      "techStack": ["Vue.js", "OpenWeatherMap API", "Chart.js"],
+      "githubUrl": "https://github.com/rahulsuthar22/weather-app",
+      "liveUrl": "https://weather-dashboard-demo.com",
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1592210454359-9043f067919b?q=80&w=2940&auto=format&fit=crop"
+    },
+    {
+      "title": "AI Content Generator",
+      "description": "An AI-powered application that generates blog posts, social media captions, and marketing copy using OpenAI GPT models.",
+      "techStack": ["Next.js", "OpenAI API", "PostgreSQL", "Prisma"],
+      "githubUrl": "https://github.com/rahulsuthar22/ai-writer",
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2832&auto=format&fit=crop"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Rightbrain Infotech.",
+      "role": "Software Engineer",
+      "duration": "July 2023 - Present",
+      "location": "Remote",
+      "description": [
+        "Developing and maintaining a hybrid mobile application using Ionic and Capacitor.",
+        "Optimized app performance, reducing load times by 40% through code splitting and lazy loading.",
+        "Collaborated with cross-functional teams to deliver new features on time."
+      ],
+      "skills": ["Angular JS", "Angular", "Ionic", "Capacitor", "RxJS", "Firebase", "TypeScript", "PostgreSQL", "Node.js", "Loopback"],
+      "link": "https://rightbraininfotech.in/"
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Mumbai",
+      "degree": "Bachelor of Science in Information Technology",
+      "startYear": "2020",
+      "endYear": "2024",
+      "location": "Mumbai, Maharashtra",
+      "description": "Completed my Bachelor of Science in Information Technology from University of Mumbai.",
+      "achievements": ["GPA: 8/10"]
+    },
+    {
+      "institution": "Modern Defence Snr. Secondary School",
+      "degree": "Higher Secondary",
+      "startYear": "2019",
+      "endYear": "2020",
+      "location": "Sheoganj, Rajasthan",
+      "description": "Completed my Higher Secondary from Modern Defence Snr. Secondary School.",
+      "achievements": ["Percentage: 73%"]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "skills": [
+        { "name": "TypeScript", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
+        { "name": "JavaScript", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+        { "name": "HTML5", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" },
+        { "name": "CSS3/Sass", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" },
+        { "name": "Python", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+        { "name": "Java", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "skills": [
+        { "name": "Angular", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" },
+        { "name": "React.js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+        { "name": "Next.js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" },
+        { "name": "Tailwind CSS", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+        { "name": "RxJS", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rxjs/rxjs-original.svg" },
+        { "name": "Redux", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg" },
+        { "name": "Bootstrap", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" }
+      ]
+    },
+    {
+      "name": "Backend",
+      "skills": [
+        { "name": "Node.js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+        { "name": "Express.js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" },
+        { "name": "NestJS", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg" },
+        { "name": "GraphQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/graphql/graphql-plain.svg" },
+        { "name": "REST APIs", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/json/json-original.svg" }
+      ]
+    },
+    {
+      "name": "Database",
+      "skills": [
+        { "name": "PostgreSQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
+        { "name": "MongoDB", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" },
+        { "name": "MySQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" },
+        { "name": "Firebase", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg" },
+        { "name": "Redis", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" }
+      ]
+    },
+    {
+      "name": "DevOps & Tools",
+      "skills": [
+        { "name": "Git/GitHub", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
+        { "name": "Docker", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
+        { "name": "Kubernetes", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain.svg" },
+        { "name": "AWS", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" },
+        { "name": "Jira", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg" },
+        { "name": "Figma", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" },
+        { "name": "Postman", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" }
+      ]
+    }
+  ],
+  "socials": [
+    {
+      "name": "Github",
+      "url": "https://github.com/rahulsuthar22",
+      "icon": "Github"
+    },
+    {
+      "name": "Linkedin",
+      "url": "https://linkedin.com/in/rahul-suthar-a03a17239",
+      "icon": "Linkedin"
+    },
+    {
+      "name": "x.com",
+      "url": "https://x.com/rkcsuthar2",
+      "icon": "X"
+    },
+    {
+      "name": "Mail",
+      "url": "mailto:rkcsuthar2@gmail.com",
+      "icon": "Mail"
+    }
+  ]
+}

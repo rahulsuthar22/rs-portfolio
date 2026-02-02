@@ -1,7 +1,7 @@
-
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { LucideAngularModule, Github, Linkedin, Mail, X } from 'lucide-angular';
 import { NavList } from '../../interfaces/NavList';
+import { PortfolioService } from '../../services/portfolio.service';
 
 @Component({
     selector: 'app-social-links',
@@ -9,32 +9,29 @@ import { NavList } from '../../interfaces/NavList';
     templateUrl: './social-links.html',
     styleUrl: './social-links.css'
 })
-export class SocialLinks {
+export class SocialLinks implements OnInit {
     readonly Github = Github;
     readonly Linkedin = Linkedin;
     readonly X = X;
     readonly Mail = Mail;
 
-    socialList: NavList[] = [
-        {
-            name: "Github",
-            url: "https://github.com/avesh",
-            icon: Github
-        },
-        {
-            name: "Linkedin",
-            url: "https://linkedin.com/in/avesh",
-            icon: Linkedin
-        },
-        {
-            name: "x.com",
-            url: "https://twitter.com/avesh", // Adjusted URL for twitter/x
-            icon: X
-        },
-        {
-            name: "Mail",
-            url: "mailto:avesh@avesh.com",
-            icon: Mail
-        }
-    ];
+    socialList: NavList[] = [];
+
+    private iconMap: { [key: string]: any } = {
+        'Github': Github,
+        'Linkedin': Linkedin,
+        'X': X,
+        'Mail': Mail
+    };
+
+    constructor(private portfolioService: PortfolioService) { }
+
+    ngOnInit() {
+        this.portfolioService.getPortfolioData().subscribe(data => {
+            this.socialList = data.socials.map((item: any) => ({
+                ...item,
+                icon: this.iconMap[item.icon] || Mail // Fallback icon
+            }));
+        });
+    }
 }

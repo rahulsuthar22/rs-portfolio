@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { LucideAngularModule, GraduationCap, Calendar, MapPin, Award, BookOpen, Sparkles, Check } from 'lucide-angular';
 import { EducationItem } from '../../interfaces/EducationItem';
+import { PortfolioService } from '../../services/portfolio.service';
 
 @Component({
   selector: 'app-education',
@@ -8,7 +9,7 @@ import { EducationItem } from '../../interfaces/EducationItem';
   templateUrl: './education.html',
   styleUrl: './education.css',
 })
-export class Education {
+export class Education implements OnInit {
   readonly GraduationCap = GraduationCap;
   readonly Calendar = Calendar;
   readonly MapPin = MapPin;
@@ -17,28 +18,13 @@ export class Education {
   readonly Sparkles = Sparkles;
   readonly Check = Check;
 
-  educationList: EducationItem[] = [
-    {
-      institution: 'University of Mumbai',
-      degree: 'Bachelor of Science in Information Technology',
-      startYear: '2020',
-      endYear: '2024',
-      location: 'Mumbai, Maharashtra',
-      description: 'Completed my Bachelor of Science in Information Technology from University of Mumbai.',
-      achievements: [
-        'GPA: 8/10',
-      ]
-    },
-    {
-      institution: 'Modern Defence Snr. Secondary School',
-      degree: 'Higher Secondary',
-      startYear: '2019',
-      endYear: '2020',
-      location: 'Sheoganj, Rajasthan',
-      description: 'Completed my Higher Secondary from Modern Defence Snr. Secondary School.',
-      achievements: [
-        'Percentage: 73%',
-      ]
-    }
-  ];
+  educationList: EducationItem[] = [];
+
+  constructor(private portfolioService: PortfolioService) { }
+
+  ngOnInit() {
+    this.portfolioService.getPortfolioData().subscribe(data => {
+      this.educationList = data.education;
+    });
+  }
 }

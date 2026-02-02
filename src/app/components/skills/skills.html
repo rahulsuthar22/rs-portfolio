@@ -1,55 +1,61 @@
-<section class="py-24 relative overflow-hidden" id="skills">
+<section class="relative py-24 overflow-hidden" id="skills">
     <div class="container mx-auto px-4 relative z-10">
 
         <!-- Header -->
-        <div class="text-center mb-16 animate-fade-down animate-once animate-duration-1000">
+        <div class="flex flex-col items-center mb-12 animate-fade-down animate-once animate-duration-1000">
             <span
-                class="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wider uppercase mb-4 border border-primary/20 inline-block">
+                class="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wider uppercase mb-4 border border-primary/20">
                 My Arsenal
             </span>
             <h2
-                class="text-4xl md:text-5xl font-bold mt-4 bg-linear-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">
+                class="text-4xl md:text-5xl font-bold text-center bg-linear-to-r from-foreground via-foreground/80 to-foreground/50 bg-clip-text text-transparent">
                 Tech <span class="text-primary italic">Stack</span>
             </h2>
-            <p class="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg">
-                Tools and technologies I use to bring ideas to life.
-            </p>
         </div>
 
-        <!-- Skills Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            @for (category of skillCategories; track $index) {
-            <div class="group relative perspective-1000" [style.animation-delay]="$index * 100 + 'ms'">
+        <!-- Filter Tabs -->
+        <div class="flex justify-center mb-12">
+            <div
+                class="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-secondary/5 rounded-3xl border border-secondary/10 backdrop-blur-sm max-w-full overflow-x-auto scrollbar-hide">
+                @for (cat of categories; track $index) {
+                <button (click)="setActiveCategory(cat)"
+                    class="px-5 py-2.5 rounded-2xl text-sm font-medium transition-all duration-300 relative overflow-hidden group whitespace-nowrap"
+                    [class.bg-primary]="activeCategory === cat" [class.text-primary-foreground]="activeCategory === cat"
+                    [class.shadow-lg]="activeCategory === cat" [class.shadow-primary/25]="activeCategory === cat"
+                    [class.text-muted-foreground]="activeCategory !== cat"
+                    [class.hover:text-foreground]="activeCategory !== cat"
+                    [class.hover:bg-secondary/10]="activeCategory !== cat">
 
-                <!-- Card -->
+                    {{ cat }}
+                </button>
+                }
+            </div>
+        </div>
+
+        <!-- Skills Grid (Pills) -->
+        <div class="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto min-h-[400px]">
+            @for (skill of filteredSkills; track $index) {
+            <div class="group animate-fade-up animate-once animate-duration-500 animate-ease-out"
+                [style.animation-delay]="$index * 50 + 'ms'">
+
                 <div
-                    class="relative h-full bg-white dark:bg-[#0a0a0a] rounded-3xl p-6 border border-black/5 dark:border-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 hover:border-primary/20">
+                    class="relative flex items-center gap-3 px-5 py-3.5 bg-card/80 dark:bg-[#1a1c22]/80 backdrop-blur-md border border-border/50 rounded-2xl transition-all duration-300 hover:border-primary/50 hover:shadow-[0_0_20px_-5px_rgba(var(--color-primary),0.3)] hover:-translate-y-1 hover:bg-card cursor-default overflow-hidden">
 
-                    <!-- Background Gradient -->
+                    <!-- Glow effect on hover -->
                     <div
-                        class="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        class="absolute inset-0 bg-linear-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-shimmer z-0">
                     </div>
 
-                    <!-- Icon & Title -->
-                    <div class="flex items-center gap-4 mb-6 relative">
-                        <div
-                            class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
-                            <i-lucide [img]="category.icon" class="w-6 h-6"></i-lucide>
-                        </div>
-                        <h3 class="text-xl font-bold text-foreground">{{ category.name }}</h3>
+                    <!-- Icon -->
+                    <div class="relative z-10 w-6 h-6 shrink-0 flex items-center justify-center">
+                        <img [src]="skill.icon" [alt]="skill.name"
+                            class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110">
                     </div>
 
-                    <!-- Skills List -->
-                    <div class="flex flex-wrap gap-2 relative">
-                        @for (skill of category.skills; track $index) {
-                        <span
-                            class="px-3 py-1.5 text-sm font-medium rounded-lg bg-secondary/5 border border-secondary/10 text-muted-foreground hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-colors duration-200 cursor-default select-none flex items-center gap-2">
-                            <img [src]="skill.icon" [alt]="skill.name" class="w-4 h-4 object-contain">
-                            {{ skill.name }}
-                        </span>
-                        }
-                    </div>
-
+                    <!-- Name -->
+                    <span class="relative z-10 text-sm font-semibold text-foreground/90 transition-colors duration-300">
+                        {{ skill.name }}
+                    </span>
                 </div>
             </div>
             }

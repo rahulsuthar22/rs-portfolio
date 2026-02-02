@@ -1,6 +1,6 @@
 <section class="relative py-24 overflow-hidden" id="education">
 
-    <!-- Background Decor (Subtle) -->
+    <!-- Background Decor (same as experience for consistency) -->
     <div
         class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl opacity-50 pointer-events-none">
     </div>
@@ -11,7 +11,7 @@
     <div class="container mx-auto px-4 relative z-10">
 
         <!-- Section Header -->
-        <div class="flex flex-col items-center mb-20 animate-fade-down animate-once animate-duration-1000">
+        <div class="flex flex-col items-center mb-16 animate-fade-down animate-once animate-duration-1000">
             <span
                 class="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wider uppercase mb-4 border border-primary/20">
                 Academic Background
@@ -22,97 +22,71 @@
             </h2>
         </div>
 
-        <!-- List View Layout -->
-        <div class="flex flex-col gap-8 lg:gap-12 max-w-4xl mx-auto">
+        <!-- Timeline Container (Minimal List) -->
+        <div class="relative max-w-4xl mx-auto space-y-12 pl-8 md:pl-0">
+
+            <!-- Vertical Line -->
+            <div class="absolute left-4 top-2 bottom-2 w-[2px] bg-border/50 md:left-[120px]"></div>
 
             @for (item of educationList; track $index) {
-            <div class="group relative perspective-1000" [style.animation-delay]="$index * 150 + 'ms'">
+            <div class="relative flex flex-col md:flex-row gap-6 md:gap-12 group">
 
-                <!-- Card Container -->
+                <!-- Date / Duration (Desktop: Left Side) -->
+                <div class="md:w-[120px] shrink-0 flex md:justify-end items-start pt-1.5">
+                    <span
+                        class="text-sm font-semibold text-muted-foreground/80 group-hover:text-primary transition-colors duration-300 bg-background/50 backdrop-blur-sm py-1 pr-2 rounded-md whitespace-nowrap">
+                        {{ item.startYear }} - {{ item.endYear }}
+                    </span>
+                </div>
+
+                <!-- Timeline Dot -->
                 <div
-                    class="relative h-full bg-white dark:bg-[#0a0a0a] rounded-3xl p-6 border border-black/5 dark:border-white/10 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_40px_-15px_rgba(255,255,255,0.05)] hover:border-primary/30 group-hover:scale-[1.01]">
+                    class="absolute left-[-11px] md:left-[115px] top-2 w-[12px] h-[12px] rounded-full bg-background border-[3px] border-muted-foreground/30 group-hover:border-primary group-hover:scale-125 transition-all duration-300 z-10 shadow-[0_0_0_4px_rgba(var(--color-background),1)] flex items-center justify-center">
+                </div>
 
-                    <!-- Hover Checkered Pattern Background -->
-                    <div
-                        class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] group-hover:opacity-[0.06] transition-opacity duration-500 pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] dark:bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[16px_16px]">
-                    </div>
+                <!-- Content (Right Side) -->
+                <div class="grow pb-8 border-b border-border/10 last:border-0 relative">
 
-                    <!-- Glowing Corner Effect -->
-                    <div
-                        class="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 blur-[60px] rounded-full group-hover:bg-primary/30 transition-colors duration-500">
-                    </div>
-
-                    <!-- Header: Date & Location -->
-                    <div class="relative flex justify-between items-start mb-6">
-                        <div
-                            class="flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-[10px] font-semibold text-secondary w-fit shadow-sm">
-                            <i-lucide [img]="Calendar" class="w-3 h-3"></i-lucide>
-                            {{ item.startYear }} - {{ item.endYear }}
-                        </div>
-                        <div class="flex items-center gap-1 text-[10px] text-muted-foreground font-medium">
-                            <i-lucide [img]="MapPin" class="w-3 h-3"></i-lucide>
-                            {{ item.location }}
-                        </div>
-                    </div>
-
-                    <!-- Main Content -->
-                    <div class="relative mb-6">
-                        <div class="flex items-start gap-4">
-                            <div
-                                class="mb-4 inline-flex items-center justify-center w-10 h-10 min-w-10 rounded-xl bg-linear-to-br from-primary to-secondary text-white shadow-lg shadow-primary/20 transform group-hover:rotate-6 transition-transform duration-300">
-                                <i-lucide [img]="GraduationCap" class="w-5 h-5"></i-lucide>
-                            </div>
-
-                            <div>
-                                <h3
-                                    class="text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors duration-300 line-clamp-2">
-                                    {{ item.degree }}
-                                </h3>
-
-                                <div class="flex items-center gap-2 text-base font-medium text-muted-foreground mb-2">
-                                    <i-lucide [img]="BookOpen" class="w-3.5 h-3.5 text-primary"></i-lucide>
-                                    {{ item.institution }}
-                                </div>
-
-                                <p class="text-muted-foreground/80 leading-relaxed text-xs">
-                                    {{ item.description }}
-                                </p>
-                            </div>
+                    <!-- Header -->
+                    <div class="mb-4">
+                        <h3
+                            class="text-2xl font-bold bg-clip-text text-transparent bg-linear-to-r from-foreground to-foreground/70 group-hover:from-primary group-hover:to-secondary transition-all duration-300 inline-flex items-center gap-2">
+                            {{ item.degree }}
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-3 text-lg mt-1 text-muted-foreground">
+                            <span class="font-medium text-foreground/80 flex items-center gap-1.5">
+                                <i-lucide [img]="BookOpen" [size]="16" class="text-secondary"></i-lucide>
+                                {{ item.institution }}
+                            </span>
+                            <span class="hidden md:inline-block w-1 h-1 rounded-full bg-border"></span>
+                            <span class="text-sm flex items-center gap-1">
+                                <i-lucide [img]="MapPin" [size]="14"></i-lucide>
+                                {{ item.location }}
+                            </span>
                         </div>
                     </div>
 
-                    <!-- Achievements Section -->
+                    <!-- Description -->
+                    <p class="text-muted-foreground text-base leading-relaxed mb-4">
+                        {{ item.description }}
+                    </p>
+
+                    <!-- Achievements -->
                     @if (item.achievements && item.achievements.length > 0) {
-                    <div class="relative pt-4 border-t border-dashed border-gray-200 dark:border-white/10 ml-14">
-                        <div class="flex items-center gap-2 mb-3 text-xs font-semibold text-foreground">
-                            <i-lucide [img]="Sparkles" class="w-3.5 h-3.5 text-amber-500"></i-lucide>
-                            Key Achievements
-                        </div>
-                        <ul class="space-y-2">
-                            @for (achievement of item.achievements; track $index) {
-                            <li class="flex items-start gap-2 group/item">
-                                <div
-                                    class="mt-0.5 min-w-[14px] w-[14px] h-[14px] rounded-full bg-green-500/10 flex items-center justify-center border border-green-500/20 group-hover/item:border-green-500/50 transition-colors">
-                                    <i-lucide [img]="Check"
-                                        class="w-2 h-2 text-green-600 dark:text-green-400"></i-lucide>
-                                </div>
-                                <span
-                                    class="text-xs text-muted-foreground group-hover/item:text-foreground transition-colors duration-300">
-                                    {{ achievement }}
-                                </span>
-                            </li>
-                            }
-                        </ul>
+                    <div class="flex flex-wrap gap-2">
+                        @for (achievement of item.achievements; track $index) {
+                        <span
+                            class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20">
+                            <i-lucide [img]="Sparkles" [size]="12"></i-lucide>
+                            {{ achievement }}
+                        </span>
+                        }
                     </div>
                     }
-
-                    <!-- Bottom Decoration Line -->
-                    <div
-                        class="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-primary/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500">
-                    </div>
                 </div>
             </div>
             }
+
         </div>
     </div>
 </section>

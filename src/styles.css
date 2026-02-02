@@ -7,116 +7,108 @@
 
 @theme {
 
-    /* Primary Theme Colors */
+    /* Primary Theme Colors: Modern Indigo/Slate Palette */
     --color-background: #ffffff;
-    --color-foreground: #0f1419;
+    --color-foreground: #020617; /* Slate 950 */
     --color-primary-foreground: #ffffff;
-    --color-primary: oklch(70.5% 0.213 47.604);
+    --color-primary: #4f46e5; /* Indigo 600 */
 
     /* Secondary & Accent Colors */
-    --color-secondary: #a14c00;
-    --color-secondary-foreground: #ffffff;
-    --color-accent: #E3ECF6;
-    --color-accent-foreground: #1e9df1;
+    --color-secondary: #f1f5f9; /* Slate 100 */
+    --color-secondary-foreground: #0f172a; /* Slate 900 */
+    --color-accent: #f8fafc; /* Slate 50 */
+    --color-accent-foreground: #4f46e5;
 
     /* UI Component Colors */
-    --color-card: #f7f8f8;
-    --color-card-foreground: #0f1419;
+    --color-card: #ffffff;
+    --color-card-foreground: #020617;
     --color-popover: #ffffff;
-    --color-popover-foreground: #0f1419;
-    --color-muted: #E5E5E6;
-    --color-muted-foreground: #0f1419;
+    --color-popover-foreground: #020617;
+    --color-muted: #f1f5f9;
+    --color-muted-foreground: #64748b; /* Slate 500 */
 
     /* Utility & Form Colors */
-    --color-border: #e1eaef;
-    --color-input: #f7f9fa;
-    --color-ring: #1da1f2;
+    --color-border: #e2e8f0; /* Slate 200 */
+    --color-input: #f8fafc;
+    --color-ring: #4f46e5;
 
     /* Status & Feedback Colors */
-    --color-destructive: #f4212e;
+    --color-destructive: #ef4444; /* Red 500 */
     --color-destructive-foreground: #ffffff;
 
     /* Chart & Visualization Colors */
-    --color-chart-1: #1e9df1;
-    --color-chart-2: #00b87a;
-    --color-chart-3: #f7b928;
-    --color-chart-4: #17bf63;
-    --color-chart-5: #e0245e;
+    --color-chart-1: #4f46e5; /* Indigo */
+    --color-chart-2: #06b6d4; /* Cyan */
+    --color-chart-3: #10b981; /* Emerald */
+    --color-chart-4: #f59e0b; /* Amber */
+    --color-chart-5: #ec4899; /* Pink */
 
     /* Sidebar & Navigation Colors */
-    --color-sidebar-background: #f7f8f8;
-    --color-sidebar-foreground: #0f1419;
-    --color-sidebar-primary: #1e9df1;
+    --color-sidebar-background: #ffffff;
+    --color-sidebar-foreground: #0f172a;
+    --color-sidebar-primary: #4f46e5;
     --color-sidebar-primary-foreground: #ffffff;
-
-    --color-sidebar-accent: #E3ECF6;
-    --color-sidebar-accent-foreground: #1e9df1;
-
-    --color-sidebar-border: #e1e8ed;
-    --color-sidebar-ring: #1da1f2;
+    --color-sidebar-accent: #f8fafc;
+    --color-sidebar-accent-foreground: #4f46e5;
+    --color-sidebar-border: #e2e8f0;
+    --color-sidebar-ring: #4f46e5;
 
     /* Gradient */
-    --color-primary-gradient: bg-gradient-to-r from-orange-500 to-amber-700;
+    --color-primary-gradient: bg-gradient-to-r from-indigo-500 to-purple-600;
 
     /* Animations */
-
     --animate-fadeInUp: fadeInUp 0.8s ease-in-out;
     --animate-blink: blink 0.6s ease-in-out;
     --animate-float: float 6s ease-in-out infinite;
     --animate-blob: blob 7s infinite;
-
 }
 
 .dark {
     /* Primary Theme Colors */
-    --color-background: #000000;
-    --color-foreground: #e7e9ea;
+    --color-background: #020617; /* Slate 950 - Rich Dark */
+    --color-foreground: #f8fafc; /* Slate 50 */
     --color-primary-foreground: #ffffff;
-    /* --color-primary: #1c9cf0; */
+    --color-primary: #6366f1; /* Indigo 500 - slightly lighter/brighter */
 
     /* Secondary & Accent Colors */
-    /* --color-secondary: #f0f3f4; */
-    --color-secondary-foreground: #0f1419;
-    --color-accent: #061622;
-    --color-accent-foreground: #1c9cf0;
+    --color-secondary: #1e293b; /* Slate 800 */
+    --color-secondary-foreground: #f8fafc;
+    --color-accent: #0f172a; /* Slate 900 */
+    --color-accent-foreground: #6366f1;
 
     /* UI Component Colors */
-    --color-card: #17181c;
-    --color-card-foreground: #d9d9d9;
-    --color-popover: #000000;
-    --color-popover-foreground: #e7e9ea;
-    --color-muted: #181818;
-    --color-muted-foreground: #72767a;
+    --color-card: #0f172a; /* Slate 900 */
+    --color-card-foreground: #f8fafc;
+    --color-popover: #020617;
+    --color-popover-foreground: #f8fafc;
+    --color-muted: #1e293b; /* Slate 800 */
+    --color-muted-foreground: #94a3b8; /* Slate 400 */
 
     /* Utility & Form Colors */
-    --color-border: #242628;
-    --color-input: #22303c;
-    --color-ring: #1da1f2;
+    --color-border: #1e293b; /* Slate 800 */
+    --color-input: #1e293b;
+    --color-ring: #6366f1;
 
     /* Status & Feedback Colors */
-    --color-destructive: #f4212e;
-    --color-destructive-foreground: #ffffff;
+    --color-destructive: #7f1d1d; /* Red 900 */
+    --color-destructive-foreground: #f8fafc;
 
     /* Chart & Visualization Colors */
-    --color-chart-1: #1e9df1;
-    --color-chart-2: #00b87a;
-    --color-chart-3: #f7b928;
-    --color-chart-4: #17bf63;
-    --color-chart-5: #e0245e;
+    --color-chart-1: #6366f1;
+    --color-chart-2: #22d3ee;
+    --color-chart-3: #34d399;
+    --color-chart-4: #fbbf24;
+    --color-chart-5: #f472b6;
 
     /* Sidebar & Navigation Colors */
-    --color-sidebar-background: #17181c;
-    --color-sidebar-foreground: #d9d9d9;
-    --color-sidebar-primary: #1da1f2;
+    --color-sidebar-background: #020617;
+    --color-sidebar-foreground: #f8fafc;
+    --color-sidebar-primary: #6366f1;
     --color-sidebar-primary-foreground: #ffffff;
-
-    --color-sidebar-accent: #061622;
-    --color-sidebar-accent-foreground: #1c9cf0;
-
-    --color-sidebar-border: #38444d;
-    --color-sidebar-ring: #1da1f2;
-
-
+    --color-sidebar-accent: #1e293b;
+    --color-sidebar-accent-foreground: #6366f1;
+    --color-sidebar-border: #1e293b;
+    --color-sidebar-ring: #6366f1;
 }
 
 
@@ -194,4 +186,60 @@ body {
     100% {
         transform: translate(0px, 0px) scale(1);
     }
+}
+
+@keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+    animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.animate-shimmer {
+    background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+}
+/* Spotlight Effect */
+.spotlight-card {
+    background-color: var(--color-card);
+}
+
+.spotlight-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    padding: 1px; /* border width */
+    background: radial-gradient(
+        800px circle at var(--mouse-x) var(--mouse-y),
+        var(--spotlight-color),
+        transparent 40%
+    );
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.spotlight-card:hover::before {
+    opacity: 1;
 }

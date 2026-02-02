@@ -1,106 +1,139 @@
-<section class="min-h-screen py-24 bg-background text-foreground relative overflow-hidden">
+<section class="min-h-screen py-32 bg-background relative overflow-hidden" id="projects">
 
-    <!-- Background Decor -->
-    <div
-        class="absolute top-0 left-0 w-full h-[500px] bg-linear-to-b from-primary/5 to-transparent pointer-events-none">
+    <!-- Background Ambience -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div
+            class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] opacity-20 animate-pulse">
+        </div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-indigo-500/20 rounded-full blur-[120px] opacity-20">
+        </div>
     </div>
-    <div class="absolute -top-40 -right-40 w-96 h-96 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="container mx-auto px-4 relative z-10">
+    <div class="container mx-auto px-4 sm:px-6 relative z-10">
 
-        <!-- Header -->
-        <div class="text-center mb-16 animate-fade-down animate-once animate-duration-1000">
-            <span
-                class="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wider uppercase mb-4 border border-primary/20 inline-block">
-                My Portfolio
-            </span>
-            <h1
-                class="text-4xl md:text-6xl font-bold mt-4 mb-6 bg-linear-to-r from-foreground via-foreground/90 to-foreground/60 bg-clip-text text-transparent">
-                Featured <span class="text-primary italic">Projects</span>
-            </h1>
-            <p class="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-                A showcase of my technical journey, featuring applications built with modern frameworks and a focus on
-                user experience.
+        <!-- Section Header -->
+        <div class="mb-32 text-center max-w-3xl mx-auto">
+            <h2 class="text-sm font-semibold tracking-[0.2em] text-primary uppercase mb-4 animate-fade-down">Selected
+                Works</h2>
+            <h3
+                class="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground via-foreground/80 to-foreground/40 bg-clip-text text-transparent animate-fade-down animate-delay-100">
+                Crafting Digital <span class="italic font-serif text-primary">Experiences</span>
+            </h3>
+            <p class="text-muted-foreground text-lg md:text-xl leading-relaxed animate-fade-down animate-delay-200">
+                Each project is a unique problem solved with code. diverse in stack, unified by a focus on performance
+                and user experience.
             </p>
         </div>
 
-        <!-- Projects List (Compact) -->
-        <div class="flex flex-col gap-6 max-w-5xl mx-auto">
+        <!-- Projects Showcase -->
+        <div class="flex flex-col gap-32 md:gap-40">
             @for (project of projects; track $index) {
-            <article
-                class="group relative bg-white dark:bg-[#0a0a0a] rounded-2xl overflow-hidden border border-black/5 dark:border-white/10 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1 flex flex-col md:flex-row h-auto animate-fade-up"
-                [style.animation-delay]="$index * 100 + 'ms'">
+            <div class="group relative grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-center">
 
-                <!-- Image Container (Compact) -->
-                <div class="relative w-full md:w-72 h-48 md:h-auto shrink-0 overflow-hidden">
-                    @if (!project.image) {
-                    <div class="absolute inset-0 bg-gray-200 dark:bg-gray-800 animate-pulse"></div>
-                    }
-                    <img [src]="project.image" [alt]="project.title"
-                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-out"
-                        loading="lazy">
-
-                    <!-- Overlay (Subtle) -->
-                    <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300">
-                    </div>
+                <!-- Decorative Line -->
+                <div
+                    class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-border/50 to-transparent -translate-x-1/2 z-0">
                 </div>
 
-                <!-- Content -->
-                <div class="p-5 md:p-6 flex flex-col grow relative">
+                <!-- Project Visual -->
+                <div class="md:col-span-7 relative z-10" [class.md:order-last]="$index % 2 !== 0">
+                    <div
+                        class="relative rounded-xl overflow-hidden shadow-2xl transition-all duration-700 hover:shadow-primary/25 group-hover:-translate-y-2">
+                        <!-- Glass Overlay -->
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/10 dark:group-hover:bg-white/5 transition-colors duration-500 z-20 pointer-events-none">
+                        </div>
 
-                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-2">
-                        <h3
-                            class="text-xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
-                            {{ project.title }}
-                        </h3>
+                        <!-- Image -->
+                        <div class="aspect-video relative bg-muted overflow-hidden">
+                            @if (project.image) {
+                            <img [src]="project.image" [alt]="project.title"
+                                class="w-full h-full object-cover transform transition-transform duration-1000 ease-out group-hover:scale-105"
+                                loading="lazy">
+                            } @else {
+                            <div
+                                class="w-full h-full flex items-center justify-center bg-secondary/10 text-muted-foreground">
+                                <i-lucide [img]="Layers" class="w-12 h-12 opacity-50"></i-lucide>
+                            </div>
+                            }
+                        </div>
 
-                        <!-- Tech Stack Pills (Compact) -->
-                        <div class="flex flex-wrap gap-1.5 mt-1 md:mt-0">
-                            @for (tech of project.techStack; track $index) {
-                            <span
-                                class="px-2 py-0.5 text-[10px] font-medium rounded-md bg-secondary/10 text-secondary border border-secondary/20 whitespace-nowrap">
-                                {{ tech }}
-                            </span>
+                        <!-- Floating Action (Mobile only usually, but good for all) -->
+                        <div
+                            class="absolute bottom-4 right-4 z-30 opacity-0 transform translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                            @if (project.liveUrl) {
+                            <a [href]="project.liveUrl" target="_blank"
+                                class="flex items-center gap-2 px-4 py-2 bg-background/90 backdrop-blur-md rounded-full text-sm font-medium shadow-lg hover:bg-primary hover:text-primary-foreground transition-colors">
+                                Visit Site <i-lucide [img]="ExternalLink" class="w-4 h-4"></i-lucide>
+                            </a>
                             }
                         </div>
                     </div>
 
+                    <!-- Accent Blob behind image -->
+                    <div
+                        class="absolute -inset-4 bg-primary/20 rounded-xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10">
+                    </div>
+                </div>
 
-                    <p class="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-2 md:line-clamp-3">
+                <!-- Project Details -->
+                <div class="md:col-span-5 relative z-10 flex flex-col justify-center"
+                    [class.md:text-right]="$index % 2 !== 0" [class.md:items-end]="$index % 2 !== 0">
+
+                    <!-- Number -->
+                    <div class="text-8xl md:text-9xl font-bold bg-gradient-to-b from-foreground/5 to-transparent bg-clip-text text-transparent select-none leading-none mb-[-0.3em] z-[-1]"
+                        [class.md:mr-[-0.5em]]="$index % 2 !== 0" [class.md:ml-[-0.5em]]="$index % 2 === 0">
+                        0{{ $index + 1 }}
+                    </div>
+
+                    <h3
+                        class="text-3xl md:text-4xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors duration-300">
+                        {{ project.title }}
+                    </h3>
+
+                    <div class="flex flex-wrap gap-2 mb-6" [class.md:justify-end]="$index % 2 !== 0">
+                        @for (tech of project.techStack; track $index) {
+                        <span
+                            class="px-3 py-1 text-xs font-medium uppercase tracking-wider rounded-full bg-secondary/30 text-secondary-foreground border border-secondary/20">
+                            {{ tech }}
+                        </span>
+                        }
+                    </div>
+
+                    <p class="text-muted-foreground text-lg leading-relaxed mb-8 max-w-lg">
                         {{ project.description }}
                     </p>
 
-                    <!-- Actions -->
-                    <div class="flex items-center gap-4 mt-auto">
-                        @if (project.liveUrl) {
-                        <a [href]="project.liveUrl" target="_blank"
-                            class="flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-primary transition-colors group/link px-3 py-1.5 rounded-lg bg-secondary/5 hover:bg-primary/5">
-                            <i-lucide [img]="ExternalLink"
-                                class="w-3.5 h-3.5 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform"></i-lucide>
-                            Live Demo
+                    <div class="flex items-center gap-6" [class.md:flex-row-reverse]="$index % 2 !== 0">
+                        @if (project.githubUrl) {
+                        <a [href]="project.githubUrl" target="_blank"
+                            class="relative group/link inline-flex items-center gap-2 text-foreground font-medium transition-colors hover:text-primary">
+                            <span
+                                class="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover/link:w-full"></span>
+                            <i-lucide [img]="Github" class="w-5 h-5"></i-lucide>
+                            Codebase
                         </a>
                         }
 
-                        @if (project.githubUrl) {
-                        <a [href]="project.githubUrl" target="_blank"
-                            class="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-lg hover:bg-secondary/5">
-                            <i-lucide [img]="Github" class="w-3.5 h-3.5"></i-lucide>
-                            Source Code
+                        @if (project.liveUrl) {
+                        <a [href]="project.liveUrl" target="_blank"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-semibold hover:bg-primary hover:text-primary-foreground hover:scale-105 transition-all duration-300 w-fit">
+                            Live Demo <i-lucide [img]="ArrowRight" class="w-4 h-4"></i-lucide>
                         </a>
                         }
                     </div>
                 </div>
-            </article>
+
+            </div>
             }
         </div>
 
-        <!-- Call to Action -->
-        <div class="mt-20 text-center animate-fade-up animate-delay-500">
-            <p class="text-muted-foreground mb-6">Interested in seeing more?</p>
-            <a href="https://github.com/avesh" target="_blank"
-                class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 hover:scale-105 transition-all duration-300 shadow-lg shadow-primary/25">
-                <i-lucide [img]="Github" class="w-5 h-5"></i-lucide>
-                View GitHub Profile
+        <!-- View All / More -->
+        <div class="mt-32 text-center">
+            <a href="https://github.com/rahulsuthar22" target="_blank"
+                class="group inline-flex items-center gap-3 px-8 py-4 rounded-full border border-border bg-background hover:bg-accent/50 transition-all duration-300">
+                <span class="font-medium">Explore more on GitHub</span>
+                <i-lucide [img]="Github" class="w-5 h-5 transition-transform group-hover:scale-110"></i-lucide>
             </a>
         </div>
 
